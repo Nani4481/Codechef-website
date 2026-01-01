@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeChef GPREC | Student Chapter</title>
+   
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+   
+    <!-- Google Fonts: Switched to Outfit (Modern/Creative) & Inter (Official/Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+   
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom Config for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ccOrange: '#5B3628', // CodeChef Brownish
+                        ccGold: '#F68C1F',   // CodeChef Orange
+                        ccYellow: '#FFD700', // Trophy Gold
+                        darkBg: '#050505',
+                        glass: 'rgba(255, 255, 255, 0.03)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tech: ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shine': 'shine 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shine: {
+                            '0%': { backgroundPosition: '-200% center' },
+                            '100%': { backgroundPosition: '200% center' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styles */
+        body {
+            background-color: #050505;
+            color: white;
+            overflow-x: hidden;
+            /* Radial Gradient to create a "Spotlight" effect */
+            background-image: radial-gradient(circle at 50% 0%, #1a1a00 0%, #050505 70%);
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        /* LIGHT MODE OVERRIDES */
+        body.light-mode {
+            background-color: #f3f4f6 !important;
+            /* Radial Gradient - Light Mode (Clean White to Light Gray) */
+            background-image: radial-gradient(circle at 50% 0%, #ffffff 0%, #f3f4f6 60%, #e5e7eb 100%) !important;
+            color: #111827;
+        }
+
+        body.light-mode .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+       
+        body.light-mode nav.glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+       
+        body.light-mode #mobile-menu {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        /* Fix Section Gradients in Light Mode */
+        body.light-mode #events > div.absolute {
+            /* Override the black overlay in Events section */
+            background-image: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.9), transparent) !important;
+        }
+
+        body.light-mode #team, body.light-mode #tracks {
+            /* Override the black gradient in Team/Tracks section */
+            background-image: linear-gradient(to top, #ffffff, transparent) !important;
+        }
+
+        body.light-mode .text-white {
+            color: #111827 !important;
+        }
+       
+        body.light-mode .text-gray-300,
+        body.light-mode .text-gray-400,
+        body.light-mode .text-gray-500 {
+            color: #4b5563 !important;
+        }
+
+        body.light-mode .bg-black {
+            background-color: #ffffff !important;
+            border: 1px solid #e5e7eb;
+        }
+       
+        /* Keep Footer Dark */
+        body.light-mode footer.bg-black {
+            background-color: #111827 !important;
+            border: none;
+        }
+       
+        body.light-mode footer .text-white {
+            color: #ffffff !important;
+        }
+       
+        body.light-mode footer .text-gray-500,
+        body.light-mode footer .text-gray-600 {
+             color: #9ca3af !important;
+        }
+
+        body.light-mode .bg-gray-800 {
+            background-color: #f3f4f6 !important;
+            color: #111827 !important;
+            border: 1px solid #e5e7eb;
+        }
+       
+        /* FAQ Details in Light Mode */
+        body.light-mode details[open] summary ~ * {
+            color: #374151 !important;
+        }
+       
+        /* Mouse Glow - Light Mode Color Change */
+        body.light-mode #mouse-glow {
+            background-color: rgba(246, 140, 31, 0.15); /* More subtle orange in light mode */
+        }
+
+        /* Canvas Background */
+        #victory-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Panels */
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(246, 140, 31, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(246, 140, 31, 0.5);
+            box-shadow: 0 0 20px rgba(246, 140, 31, 0.2);
+            /* transform: translateY(-5px); Removed to allow Tilt.js to handle movement */
+        }
+
+        /* Typography Effects */
+        .text-glow {
+            text-shadow: 0 0 10px rgba(246, 140, 31, 0.5), 0 0 20px rgba(246, 140, 31, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #F68C1F, #FFD700, #F68C1F);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+       
+        /* Typewriter Cursor */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #F68C1F;
+            animation: blink 1s infinite;
+        }
+       
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Winner's Gold Border */
+        .gold-border-gradient {
+            position: relative;
+            border-radius: 0.75rem; /* rounded-xl */
+        }
+       
+        .gold-border-gradient::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 1rem;
+            background: linear-gradient(45deg, #F68C1F, transparent, #FFD700, transparent);
+            z-index: -1;
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+       
+        .gold-border-gradient:hover::before {
+            opacity: 1;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #F68C1F, #5B3628);
+            border-radius: 4px;
+        }
+       
+        /* Modal Transitions */
+        .modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal.hidden-modal {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+       
+        /* Carousel Animation */
+        .marquee-container {
+            overflow: hidden;
+            width: 100%;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+       
+        .marquee-content {
+            display: flex;
+            gap: 2rem;
+            width: max-content;
+            animation: scroll 80s linear infinite;
+        }
+       
+        .marquee-content:hover {
+            animation-play-state: paused;
+        }
+       
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+       
+        /* Specific clip path for slant buttons */
+        .clip-path-slant {
+            clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+
+        /* Intro Animation Keyframes */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        @keyframes loading {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+       
+        /* FAQ Animation */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] summary ~ * {
+            animation: sweep .3s ease-in-out;
+        }
+        @keyframes sweep {
+            0%    {opacity: 0; transform: translateY(-10px)}
+            100%  {opacity: 1; transform: translateY(0)}
+        }
+       
+        /* 3D Tilt */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+        }
+       
+        .tilt-content {
+            transform: translateZ(20px);
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- SCROLL PROGRESS BAR -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-ccGold to-ccYellow z-[100] transition-all duration-100 ease-out" style="width: 0%"></div>
+
+    <!-- MOUSE GLOW FOLLOWER -->
+    <div id="mouse-glow" class="fixed pointer-events-none w-[400px] h-[400px] bg-ccGold/20 rounded-full blur-[80px] -translate-x-1/2 -translate-y-1/2 z-0 hidden md:block transition-colors duration-300"></div>
+
+    <!-- INTRO OVERLAY -->
+    <div id="intro-overlay" class="fixed inset-0 z-[100] bg-[#050505] flex flex-col items-center justify-center text-white">
+        <div class="text-center px-4">
+            <p class="text-xl md:text-2xl font-sans text-gray-400 mb-2 opacity-0 animate-[fadeInUp_0.5s_ease-out_forwards]">Welcome to</p>
+            <h1 class="text-4xl md:text-7xl font-tech font-bold text-transparent bg-clip-text bg-gradient-to-r from-ccGold via-ccYellow to-ccGold opacity-0 animate-[fadeInUp_0.5s_ease-out_0.3s_forwards]">CodeChef GPREC</h1>
+            <p class="text-xl md:text-3xl font-tech text-ccGold mt-2 tracking-widest opacity-0 animate-[fadeInUp_0.5s_ease-out_0.6s_forwards]">STUDENT CHAPTER</p>
+        </div>
+        <!-- Loading Bar -->
+        <div class="mt-8 w-48 md:w-64 h-1 bg-gray-800 rounded-full overflow-hidden opacity-0 animate-[fadeIn_0.5s_ease-out_0.9s_forwards]">
+            <div class="h-full bg-ccGold animate-[loading_2s_ease-in-out_forwards] w-0"></div>
+        </div>
+    </div>
+
+    <!-- The Victory Canvas (Animated Background) -->
+    <canvas id="victory-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-panel border-b-0 border-b-gray-800 rounded-none !border-x-0 !border-t-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="relative group">
+                        <!-- Small Logo in Nav -->
+                        <img src="code_chef.jpg" alt="CodeChef Logo" class="w-12 h-12 md:w-14 md:h-14 rounded-full border-2 border-ccGold shadow-[0_0_15px_rgba(246,140,31,0.6)] object-cover relative z-10 bg-white">
+                        <div class="absolute inset-0 blur-md bg-ccGold opacity-40 rounded-full group-hover:opacity-60 transition-opacity duration-300"></div>
+                    </div>
+                    <span class="font-tech text-xl md:text-2xl font-bold tracking-wider text-white">CodeChef <span class="text-ccGold">GPREC</span></span>
+                </div>
+               
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-ccGold transition-colors px-3 py-2 rounded-md text-base font-medium relative group">Home</a>
+                        <a href="#events" class="hover:text-ccGold transition-colors px-3 py-2 rounded-md text-base font-medium relative group">Events</a>
+                        <a href="#projects" class="hover:text-ccGold transition-colors px-3 py-2 rounded-md text-base font-medium relative group">Projects</a>
+                        <a href="#tracks" class="hover:text-ccGold transition-colors px-3 py-2 rounded-md text-base font-medium relative group">Resources</a>
+                        <a href="#testimonials" class="hover:text-ccGold transition-colors px-3 py-2 rounded-md text-base font-medium relative group">Alumni</a>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 md:gap-4">
+                    <!-- Theme Toggle Button -->
+                    <button onclick="toggleTheme()" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-ccGold hover:bg-ccGold hover:text-white transition-all" title="Toggle Theme">
+                        <i class="fas fa-sun" id="theme-icon"></i>
+                    </button>
+                   
+                    <!-- Desktop Action Buttons -->
+                    <div class="hidden md:flex gap-4">
+                        <button onclick="toggleModal('loginModal')" class="bg-transparent border border-ccGold text-ccGold hover:bg-ccGold hover:text-white px-6 py-2 rounded-md font-tech text-sm transition-all uppercase tracking-widest font-semibold">Login</button>
+                        <button onclick="toggleModal('signupModal')" class="bg-gradient-to-r from-ccGold to-yellow-600 text-white hover:brightness-110 px-6 py-2 rounded-sm font-tech text-sm transition-all shadow-[0_0_15px_rgba(246,140,31,0.5)] uppercase tracking-widest font-semibold">Join Now</button>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden text-ccGold text-2xl focus:outline-none px-2">
+                        <i class="fas fa-bars" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 backdrop-blur-xl absolute top-20 left-0 w-full border-b border-gray-800 transition-all duration-300 z-40">
+            <div class="px-4 pt-2 pb-6 space-y-2 text-center flex flex-col">
+                <a href="#home" onclick="toggleMobileMenu()" class="block py-3 text-white hover:text-ccGold font-tech text-lg border-b border-gray-800/50">Home</a>
+                <a href="#events" onclick="toggleMobileMenu()" class="block py-3 text-white hover:text-ccGold font-tech text-lg border-b border-gray-800/50">Events</a>
+                <a href="#projects" onclick="toggleMobileMenu()" class="block py-3 text-white hover:text-ccGold font-tech text-lg border-b border-gray-800/50">Projects</a>
+                <a href="#tracks" onclick="toggleMobileMenu()" class="block py-3 text-white hover:text-ccGold font-tech text-lg border-b border-gray-800/50">Resources</a>
+                <a href="#testimonials" onclick="toggleMobileMenu()" class="block py-3 text-white hover:text-ccGold font-tech text-lg border-b border-gray-800/50">Alumni</a>
+               
+                <div class="flex flex-col gap-3 mt-6 px-4">
+                    <button onclick="toggleModal('loginModal'); toggleMobileMenu()" class="w-full bg-transparent border border-ccGold text-ccGold hover:bg-ccGold hover:text-white py-3 rounded-md font-tech font-bold uppercase tracking-widest">Login</button>
+                    <button onclick="toggleModal('signupModal'); toggleMobileMenu()" class="w-full bg-gradient-to-r from-ccGold to-yellow-600 text-white py-3 rounded-md font-tech font-bold shadow-lg uppercase tracking-widest">Join Now</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-28 md:pt-20 relative overflow-hidden">
+        <!-- Decoration Elements -->
+        <div class="absolute top-1/4 left-10 w-px h-64 bg-gradient-to-b from-transparent via-ccGold to-transparent opacity-50"></div>
+        <div class="absolute top-1/3 right-10 w-px h-64 bg-gradient-to-b from-transparent via-ccGold to-transparent opacity-50"></div>
+       
+        <div class="text-center px-4 max-w-6xl mx-auto z-10 w-full">
+            <!-- MAIN HERO LOGO ADDED HERE -->
+            <!-- Switched to reliable public URL since local file was unavailable -->
+            <div class="mb-8 mt-4 md:mb-10 md:mt-24 animate-float" data-aos="zoom-in" data-aos-duration="1000">
+                <img src="code_chef.jpg"
+                     alt="CodeChef GPREC Hero Logo"
+                     class="w-32 h-32 md:w-48 md:h-48 mx-auto rounded-full border-[4px] md:border-[6px] border-ccGold shadow-[0_0_30px_rgba(246,140,31,0.5)] md:shadow-[0_0_50px_rgba(246,140,31,0.6)] object-cover bg-white">
+            </div>
+
+            <div class="mb-6 inline-flex items-center glass-panel px-4 py-2 md:px-6 md:py-2 rounded-full text-xs md:text-sm text-ccGold border-ccGold/30" data-aos="fade-down">
+                <i class="fas fa-code mr-2 text-yellow-400"></i>
+                <span class="tracking-widest uppercase font-semibold">Official Student Chapter</span>
+            </div>
+           
+            <h1 class="text-4xl sm:text-5xl md:text-8xl font-tech font-black mb-4 md:mb-6 leading-tight" data-aos="zoom-in">
+                LEARN <span class="text-white">.</span> CODE <span class="text-white">.</span> <br>
+                <span id="typewriter-text" class="gradient-text text-glow">CREATE</span><span class="typewriter-cursor">|</span>
+            </h1>
+           
+            <p class="text-gray-300 text-lg md:text-2xl max-w-3xl mx-auto mb-10 md:mb-12 leading-relaxed font-light px-2" data-aos="fade-up" data-aos-delay="200">
+                Welcome to GPREC's coding community.
+                Where curiosity meets code, and <span class="text-ccGold font-bold">Students</span> become Developers.
+            </p>
+           
+            <!-- LIVE STATISTICS SECTION (NEW) -->
+            <div id="stats-section" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl mx-auto mb-12" data-aos="fade-up" data-aos-delay="300">
+                <div class="text-center p-4 glass-panel rounded-lg md:bg-transparent md:border-none md:shadow-none">
+                    <h3 class="text-2xl md:text-4xl font-bold text-white font-tech counter" data-target="500">0</h3>
+                    <p class="text-ccGold text-xs md:text-sm tracking-widest uppercase">Members</p>
+                </div>
+                <div class="text-center p-4 glass-panel rounded-lg md:bg-transparent md:border-none md:shadow-none">
+                    <h3 class="text-2xl md:text-4xl font-bold text-white font-tech counter" data-target="50">0</h3>
+                    <p class="text-ccGold text-xs md:text-sm tracking-widest uppercase">Events</p>
+                </div>
+                <div class="text-center p-4 glass-panel rounded-lg md:bg-transparent md:border-none md:shadow-none">
+                    <h3 class="text-2xl md:text-4xl font-bold text-white font-tech counter" data-target="1000">0</h3>
+                    <p class="text-ccGold text-xs md:text-sm tracking-widest uppercase">Commits</p>
+                </div>
+                <div class="text-center p-4 glass-panel rounded-lg md:bg-transparent md:border-none md:shadow-none">
+                    <h3 class="text-2xl md:text-4xl font-bold text-white font-tech"><span class="counter" data-target="999">0</span>+</h3>
+                    <p class="text-ccGold text-xs md:text-sm tracking-widest uppercase">Coffees</p>
+                </div>
+            </div>
+           
+            <!-- Stats/Vision Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left" data-aos="fade-up" data-aos-delay="400">
+                <div class="glass-panel p-6 md:p-8 rounded-xl relative group overflow-hidden tilt-card">
+                    <div class="absolute -right-4 -top-4 text-6xl md:text-8xl text-ccGold opacity-10 group-hover:opacity-20 transition-opacity"><i class="fas fa-users"></i></div>
+                    <div class="text-ccGold text-2xl md:text-3xl mb-3 relative z-10 tilt-content"><i class="fas fa-handshake"></i></div>
+                    <h3 class="font-tech text-xl md:text-2xl font-bold mb-2 text-white group-hover:text-ccGold transition-colors tilt-content">Peer Learning</h3>
+                    <p class="text-gray-400 text-sm tilt-content">A supportive network where seniors guide juniors and knowledge flows freely among all years.</p>
+                </div>
+               
+                <div class="glass-panel p-6 md:p-8 rounded-xl relative group overflow-hidden border-t-4 border-t-ccGold tilt-card">
+                    <div class="absolute -right-4 -top-4 text-6xl md:text-8xl text-white opacity-5 group-hover:opacity-10 transition-opacity"><i class="fas fa-lightbulb"></i></div>
+                    <div class="text-white text-2xl md:text-3xl mb-3 relative z-10 tilt-content"><i class="fas fa-laptop-code"></i></div>
+                    <h3 class="font-tech text-xl md:text-2xl font-bold mb-2 text-white group-hover:text-ccGold transition-colors tilt-content">Skill Development</h3>
+                    <p class="text-gray-400 text-sm tilt-content">Build real-world projects, learn new technologies, and prepare for your tech career.</p>
+                </div>
+               
+                <div class="glass-panel p-6 md:p-8 rounded-xl relative group overflow-hidden tilt-card">
+                    <div class="absolute -right-4 -top-4 text-6xl md:text-8xl text-ccGold opacity-10 group-hover:opacity-20 transition-opacity"><i class="fas fa-globe"></i></div>
+                    <div class="text-ccGold text-2xl md:text-3xl mb-3 relative z-10 tilt-content"><i class="fas fa-code"></i></div>
+                    <h3 class="font-tech text-xl md:text-2xl font-bold mb-2 text-white group-hover:text-ccGold transition-colors tilt-content">Global Contests</h3>
+                    <p class="text-gray-400 text-sm tilt-content">Participate in CodeChef contests, hackathons, and challenges to sharpen your logic.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENTS SECTION -->
+    <section id="events" class="py-20 md:py-24 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <h2 class="text-4xl md:text-5xl font-tech font-bold mb-10 md:mb-14 text-center">
+                <span class="border-b-4 border-ccGold pb-2">Event</span> Schedule
+            </h2>
+
+            <!-- Event Tabs -->
+            <div class="flex justify-center mb-10 md:mb-12">
+                <div class="glass-panel p-1 md:p-2 rounded-full flex gap-1 md:gap-2 overflow-x-auto max-w-full">
+                    <button onclick="switchTab('upcoming')" id="btn-upcoming" class="px-4 md:px-8 py-2 md:py-3 rounded-full bg-ccGold text-white font-bold font-tech text-sm md:text-base tracking-wider transition-all shadow-[0_0_20px_rgba(246,140,31,0.4)] whitespace-nowrap">UPCOMING</button>
+                    <button onclick="switchTab('ongoing')" id="btn-ongoing" class="px-4 md:px-8 py-2 md:py-3 rounded-full text-gray-400 font-tech text-sm md:text-base tracking-wider hover:text-white transition-all whitespace-nowrap">ONGOING</button>
+                    <button onclick="switchTab('past')" id="btn-past" class="px-4 md:px-8 py-2 md:py-3 rounded-full text-gray-400 font-tech text-sm md:text-base tracking-wider hover:text-white transition-all whitespace-nowrap">PAST EVENTS</button>
+                </div>
+            </div>
+
+            <!-- Upcoming Event: Showcase -->
+            <div id="upcoming" class="event-tab-content">
+                <div class="glass-panel rounded-2xl p-1 border-ccGold/30 relative" data-aos="flip-up">
+                    <!-- Inner Border Wrapper -->
+                    <div class="bg-black/40 rounded-xl p-6 md:p-12 relative overflow-hidden">
+                        <!-- Background Glow -->
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-ccGold blur-[100px] opacity-20"></div>
+                       
+                        <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-center">
+                            <!-- Left: Info -->
+                            <div class="md:w-1/2 w-full">
+                                <div class="flex flex-wrap items-center gap-2 md:gap-4 mb-4 md:mb-6">
+                                    <span class="bg-red-600 text-white text-[10px] md:text-xs font-bold px-3 py-1 rounded-sm animate-pulse tracking-widest">OPEN FOR ALL</span>
+                                    <span class="text-ccGold font-tech font-semibold text-xs md:text-sm"><i class="fas fa-star mr-1"></i> BEGINNER FRIENDLY</span>
+                                </div>
+                                <h3 class="text-3xl md:text-5xl font-bold font-tech mb-3 md:mb-4 text-white">GPREC <span class="text-ccGold">Coding Cup</span> 2025</h3>
+                                <p class="text-gray-300 text-sm md:text-lg mb-6 md:mb-8">A friendly coding contest for all years. 5 Problems, 3 Hours. Great for beginners to test their skills and learn new concepts.</p>
+                               
+                                <!-- Detailed Timeline Visual -->
+                                <div class="space-y-6 border-l-2 border-gray-800 pl-6 md:pl-8 relative ml-2 md:ml-0">
+                                    <div class="relative">
+                                        <div class="absolute -left-[31px] md:-left-[37px] bg-gray-800 w-3 h-3 md:w-4 md:h-4 rounded-full border-2 border-gray-600"></div>
+                                        <p class="text-gray-500 text-sm">Announced</p>
+                                        <p class="text-gray-600 text-xs">Dec 25, 2025</p>
+                                    </div>
+                                    <div class="relative">
+                                        <div class="absolute -left-[34px] md:-left-[39px] bg-ccGold w-4 h-4 md:w-5 md:h-5 rounded-full border-2 border-white shadow-[0_0_10px_#F68C1F] animate-pulse"></div>
+                                        <p class="text-ccGold font-bold text-lg">Registration Ends</p>
+                                        <p class="text-white text-xs">Jan 10, 2026</p>
+                                    </div>
+                                    <div class="relative">
+                                        <div class="absolute -left-[31px] md:-left-[37px] bg-gray-800 w-3 h-3 md:w-4 md:h-4 rounded-full border-2 border-gray-600"></div>
+                                        <p class="text-gray-500 text-sm">Contest Starts</p>
+                                        <p class="text-gray-600 text-xs">Jan 12, 2026</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Timer -->
+                            <div class="md:w-1/2 w-full mt-6 md:mt-0">
+                                <div class="bg-gradient-to-br from-gray-900 to-black rounded-2xl p-6 md:p-8 border border-gray-800 shadow-2xl relative overflow-hidden">
+                                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+                                    <h4 class="text-center font-tech text-ccGold text-lg md:text-xl mb-4 md:mb-6 uppercase tracking-[0.2em] relative z-10 font-bold">Time Remaining</h4>
+                                   
+                                    <div class="flex gap-2 md:gap-4 justify-center relative z-10">
+                                        <div class="text-center">
+                                            <div class="w-14 h-16 md:w-16 md:h-20 bg-gray-800 rounded flex items-center justify-center text-2xl md:text-3xl font-tech font-bold border-b-4 border-ccGold text-white shadow-lg" id="days">12</div>
+                                            <div class="text-[10px] md:text-xs mt-2 text-gray-500 uppercase">Days</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="w-14 h-16 md:w-16 md:h-20 bg-gray-800 rounded flex items-center justify-center text-2xl md:text-3xl font-tech font-bold border-b-4 border-ccGold text-white shadow-lg" id="hours">08</div>
+                                            <div class="text-[10px] md:text-xs mt-2 text-gray-500 uppercase">Hrs</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="w-14 h-16 md:w-16 md:h-20 bg-gray-800 rounded flex items-center justify-center text-2xl md:text-3xl font-tech font-bold border-b-4 border-ccGold text-white shadow-lg" id="minutes">45</div>
+                                            <div class="text-[10px] md:text-xs mt-2 text-gray-500 uppercase">Mins</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="w-14 h-16 md:w-16 md:h-20 bg-white rounded flex items-center justify-center text-2xl md:text-3xl font-tech font-bold border-b-4 border-ccGold text-ccGold shadow-lg animate-pulse" id="seconds">12</div>
+                                            <div class="text-[10px] md:text-xs mt-2 text-gray-500 uppercase">Secs</div>
+                                        </div>
+                                    </div>
+                                   
+                                    <button class="mt-6 md:mt-8 w-full bg-ccGold hover:bg-yellow-500 text-black font-tech font-bold py-3 md:py-4 rounded transition-all uppercase tracking-widest relative z-10 shadow-[0_0_20px_rgba(246,140,31,0.3)] transform hover:scale-[1.02] text-sm md:text-base">
+                                        Register Now <i class="fas fa-arrow-right ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ongoing Placeholder -->
+            <div id="ongoing" class="event-tab-content hidden flex justify-center py-10">
+                <div class="glass-panel p-8 rounded-xl border-l-4 border-green-500 max-w-2xl w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-2xl font-bold font-tech text-white">DSA Bootcamp - Week 3</h3>
+                        <p class="text-gray-400 mt-2">Topic: <span class="text-green-400 font-semibold">Dynamic Programming Basics</span></p>
+                        <p class="text-sm text-gray-500 mt-1"><i class="fas fa-map-marker-alt mr-2"></i> Computer Lab 4</p>
+                    </div>
+                    <div class="flex flex-col items-center self-end md:self-center">
+                        <span class="w-3 h-3 bg-green-500 rounded-full animate-ping mb-2"></span>
+                        <span class="text-green-500 text-xs font-bold tracking-widest">LIVE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Past Placeholder -->
+            <div id="past" class="event-tab-content hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+                 <div class="glass-panel p-6 rounded-xl hover:bg-white/5 transition-colors group cursor-pointer">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold font-tech text-gray-300 group-hover:text-ccGold transition-colors">Hacktoberfest 2024</h3>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded text-gray-400">Oct 2024</span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4">150+ PRs merged. Helping students start Open Source.</p>
+                    <div class="h-1 w-full bg-gray-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-green-500 w-full"></div>
+                    </div>
+                 </div>
+                 <div class="glass-panel p-6 rounded-xl hover:bg-white/5 transition-colors group cursor-pointer">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold font-tech text-gray-300 group-hover:text-ccGold transition-colors">Freshers Intro</h3>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded text-gray-400">Sept 2024</span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4">300 Participants. An introduction to Competitive Programming.</p>
+                    <div class="h-1 w-full bg-gray-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-blue-500 w-full"></div>
+                    </div>
+                 </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-tech font-bold mb-4 text-center">Student <span class="gradient-text">Showcase</span></h2>
+            <p class="text-center text-gray-400 mb-12 md:mb-16 text-lg">Where ideas transform into real-world projects</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Project 1 -->
+                <div class="gold-border-gradient glass-panel p-[1px] group tilt-card" data-aos="fade-up">
+                    <div class="bg-black rounded-xl overflow-hidden h-full flex flex-col tilt-content">
+                        <div class="h-48 md:h-56 bg-gray-800 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-80"></div>
+                            <div class="absolute top-4 right-4 bg-ccGold text-black text-xs font-bold px-3 py-1 rounded font-tech">FEATURED</div>
+                            <div class="absolute bottom-4 left-4">
+                                <h3 class="text-xl md:text-2xl font-bold font-tech text-white">Bus Tracker</h3>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <p class="text-gray-400 text-sm mb-6 leading-relaxed">A real-time GPS tracking system for college buses. Solves the "waiting game" for 2000+ students daily.</p>
+                            <div class="flex justify-between items-center border-t border-gray-800 pt-4">
+                                <div class="flex gap-3 text-lg">
+                                    <i class="fab fa-react text-blue-400 hover:scale-125 transition-transform" title="React Native"></i>
+                                    <i class="fas fa-satellite-dish text-green-400 hover:scale-125 transition-transform" title="IoT"></i>
+                                </div>
+                                <a href="#" class="text-ccGold text-sm font-bold uppercase tracking-wider hover:text-white transition-colors">View Source</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="gold-border-gradient glass-panel p-[1px] group tilt-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-black rounded-xl overflow-hidden h-full flex flex-col tilt-content">
+                        <div class="h-48 md:h-56 bg-gray-800 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-80"></div>
+                            <div class="absolute top-4 right-4 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded font-tech">APP</div>
+                            <div class="absolute bottom-4 left-4">
+                                <h3 class="text-xl md:text-2xl font-bold font-tech text-white">Smart Canteen</h3>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <p class="text-gray-400 text-sm mb-6 leading-relaxed">QR-based ordering system to eliminate long queues. Handles payments and order status updates in real-time.</p>
+                            <div class="flex justify-between items-center border-t border-gray-800 pt-4">
+                                <div class="flex gap-3 text-lg">
+                                    <i class="fab fa-android text-green-500 hover:scale-125 transition-transform"></i>
+                                    <i class="fab fa-java text-red-500 hover:scale-125 transition-transform"></i>
+                                </div>
+                                <a href="#" class="text-ccGold text-sm font-bold uppercase tracking-wider hover:text-white transition-colors">View Source</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="gold-border-gradient glass-panel p-[1px] group tilt-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-black rounded-xl overflow-hidden h-full flex flex-col tilt-content">
+                        <div class="h-48 md:h-56 bg-gray-800 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-80"></div>
+                            <div class="absolute top-4 right-4 bg-ccGold text-black text-xs font-bold px-3 py-1 rounded font-tech">IoT</div>
+                            <div class="absolute bottom-4 left-4">
+                                <h3 class="text-xl md:text-2xl font-bold font-tech text-white">AI Attendance</h3>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <p class="text-gray-400 text-sm mb-6 leading-relaxed">Contactless attendance using Facial Recognition. Deployed on Raspberry Pi with 98% accuracy.</p>
+                            <div class="flex justify-between items-center border-t border-gray-800 pt-4">
+                                <div class="flex gap-3 text-lg">
+                                    <i class="fab fa-python text-yellow-400 hover:scale-125 transition-transform"></i>
+                                    <i class="fas fa-brain text-purple-400 hover:scale-125 transition-transform"></i>
+                                </div>
+                                <a href="#" class="text-ccGold text-sm font-bold uppercase tracking-wider hover:text-white transition-colors">View Source</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESOURCES / TRACKS SECTION -->
+    <section id="tracks" class="py-20 relative bg-gradient-to-t from-transparent to-black/20">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-tech font-bold mb-12 text-center">Learning <span class="gradient-text">Pathways</span></h2>
+           
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-panel p-8 rounded-xl text-center hover:bg-white/5 transition-all group cursor-pointer tilt-card" data-aos="fade-up">
+                    <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center text-2xl text-ccGold mb-6 group-hover:scale-110 transition-transform tilt-content">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 font-tech tilt-content">CP Track</h3>
+                    <p class="text-gray-400 text-sm tilt-content">Master Data Structures & Algorithms. Prepare for ICPC.</p>
+                </div>
+               
+                <div class="glass-panel p-8 rounded-xl text-center hover:bg-white/5 transition-all group cursor-pointer tilt-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center text-2xl text-blue-400 mb-6 group-hover:scale-110 transition-transform tilt-content">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 font-tech tilt-content">Web Dev</h3>
+                    <p class="text-gray-400 text-sm tilt-content">Full Stack Development using MERN, Next.js and more.</p>
+                </div>
+               
+                <div class="glass-panel p-8 rounded-xl text-center hover:bg-white/5 transition-all group cursor-pointer tilt-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center text-2xl text-green-400 mb-6 group-hover:scale-110 transition-transform tilt-content">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 font-tech tilt-content">App Dev</h3>
+                    <p class="text-gray-400 text-sm tilt-content">Build cross-platform mobile apps with Flutter & React Native.</p>
+                </div>
+               
+                <div class="glass-panel p-8 rounded-xl text-center hover:bg-white/5 transition-all group cursor-pointer tilt-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center text-2xl text-purple-400 mb-6 group-hover:scale-110 transition-transform tilt-content">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 font-tech tilt-content">AI / ML</h3>
+                    <p class="text-gray-400 text-sm tilt-content">Dive into Python, Neural Networks, and Deep Learning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALUMNI TESTIMONIALS -->
+    <section id="testimonials" class="py-24 relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute -right-20 top-20 w-96 h-96 bg-ccGold opacity-5 blur-[120px] rounded-full"></div>
+        <div class="absolute -left-20 bottom-20 w-96 h-96 bg-purple-900 opacity-10 blur-[120px] rounded-full"></div>
+
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <h2 class="text-4xl md:text-5xl font-tech font-bold mb-16 text-center">Alumni <span class="text-ccGold">Voices</span></h2>
+           
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Testimonial 1 -->
+                <div class="glass-panel p-8 md:p-10 rounded-3xl relative hover:border-ccGold/40 transition-all duration-500 tilt-card" data-aos="fade-right">
+                    <i class="fas fa-quote-right absolute top-6 right-8 text-4xl md:text-6xl text-white/5"></i>
+                    <div class="flex items-center gap-4 md:gap-6 mb-6 tilt-content">
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-full p-[2px] bg-gradient-to-r from-ccGold to-transparent shrink-0">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Alumni" class="w-full h-full object-cover rounded-full border-2 border-black">
+                        </div>
+                        <div>
+                            <h4 class="text-xl md:text-2xl font-bold text-white font-tech">Ravi Kumar</h4>
+                            <p class="text-ccGold font-tech tracking-wide text-xs md:text-sm font-semibold">SDE II at Amazon</p>
+                            <div class="flex text-yellow-500 text-xs mt-1">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-base md:text-lg leading-relaxed italic tilt-content">"The environment at GPREC CodeChef was my training ground. The contests and peer learning helped me crack the Amazon interview. It's not just a club; it's a family."</p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="glass-panel p-8 md:p-10 rounded-3xl relative hover:border-ccGold/40 transition-all duration-500 tilt-card" data-aos="fade-left">
+                    <i class="fas fa-quote-right absolute top-6 right-8 text-4xl md:text-6xl text-white/5"></i>
+                    <div class="flex items-center gap-4 md:gap-6 mb-6 tilt-content">
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-full p-[2px] bg-gradient-to-r from-purple-500 to-transparent shrink-0">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Alumni" class="w-full h-full object-cover rounded-full border-2 border-black">
+                        </div>
+                        <div>
+                            <h4 class="text-xl md:text-2xl font-bold text-white font-tech">Sneha Reddy</h4>
+                            <p class="text-purple-400 font-tech tracking-wide text-xs md:text-sm font-semibold">Backend at Swiggy</p>
+                            <div class="flex text-yellow-500 text-xs mt-1">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-base md:text-lg leading-relaxed italic tilt-content">"I wrote my first line of backend code at a Hackathon organized here. The mentorship culture is unmatched. They don't just teach you to code; they help you grow."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM SECTION (CAROUSEL) -->
+    <section id="team" class="py-24 bg-gradient-to-t from-black to-transparent">
+        <div class="max-w-full mx-auto text-center overflow-hidden">
+            <h2 class="text-4xl font-tech font-bold mb-16">Core <span class="gradient-text">Team</span></h2>
+           
+            <div class="marquee-container" id="team-marquee">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-20 relative">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-4xl font-tech font-bold mb-12 text-center">Frequently Asked <span class="text-ccGold">Questions</span></h2>
+           
+            <div class="space-y-4">
+                <details class="group glass-panel rounded-lg p-6 cursor-pointer">
+                    <summary class="text-lg md:text-xl font-bold text-white flex justify-between items-center font-tech">
+                        How can I join the chapter?
+                        <span class="transition-transform group-open:rotate-180 text-ccGold"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <p class="mt-4 text-gray-400 leading-relaxed text-sm md:text-base">Simply click the "Join Now" button at the top right, fill in your details, and you'll receive a confirmation email. Membership is open to all students of GPREC.</p>
+                </details>
+               
+                <details class="group glass-panel rounded-lg p-6 cursor-pointer">
+                    <summary class="text-lg md:text-xl font-bold text-white flex justify-between items-center font-tech">
+                        Do I need prior coding experience?
+                        <span class="transition-transform group-open:rotate-180 text-ccGold"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <p class="mt-4 text-gray-400 leading-relaxed text-sm md:text-base">Not at all! We have tracks for absolute beginners. Our mentorship program connects you with seniors who can guide you from "Hello World" to complex algorithms.</p>
+                </details>
+               
+                <details class="group glass-panel rounded-lg p-6 cursor-pointer">
+                    <summary class="text-lg md:text-xl font-bold text-white flex justify-between items-center font-tech">
+                        How often are contests held?
+                        <span class="transition-transform group-open:rotate-180 text-ccGold"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <p class="mt-4 text-gray-400 leading-relaxed text-sm md:text-base">We host internal chapter contests once a month and encourage participation in the global CodeChef Starters every Wednesday.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black pt-20 pb-10 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-16">
+                <!-- Contact Form -->
+                <div>
+                    <h3 class="text-3xl font-tech font-bold mb-8 text-white">Join the <span class="text-ccGold">Community</span></h3>
+                    <form class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" placeholder="Name" class="w-full bg-gray-900/50 border border-gray-800 rounded p-4 text-white focus:border-ccGold focus:outline-none transition-colors">
+                            <input type="email" placeholder="Email" class="w-full bg-gray-900/50 border border-gray-800 rounded p-4 text-white focus:border-ccGold focus:outline-none transition-colors">
+                        </div>
+                        <textarea placeholder="Tell us about yourself..." rows="4" class="w-full bg-gray-900/50 border border-gray-800 rounded p-4 text-white focus:border-ccGold focus:outline-none transition-colors"></textarea>
+                        <button class="bg-ccGold text-black font-bold px-8 py-3 rounded hover:bg-white transition-all uppercase tracking-wider font-tech">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Links -->
+                <div class="flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-3xl font-tech font-bold mb-8 text-white">Connect</h3>
+                        <div class="flex gap-6 text-2xl">
+                            <a href="#" class="w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:bg-pink-600 hover:text-white transition-all"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white transition-all"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:bg-black hover:text-white border border-gray-800 transition-all"><i class="fab fa-github"></i></a>
+                            <a href="#" class="w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:bg-red-600 hover:text-white transition-all"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                   
+                    <div class="mt-8 border-t border-gray-900 pt-8">
+                        <p class="text-gray-500">
+                            <strong class="text-white">G Pulla Reddy Engineering College (Autonomous)</strong><br>
+                            Kurnool, Andhra Pradesh - 518002
+                        </p>
+                        <p class="text-gray-600 text-sm mt-4">© 2025 CodeChef GPREC Chapter. Built for Learners.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+   
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden-modal fixed inset-0 z-[60] flex items-center justify-center bg-black/90 backdrop-blur-md">
+        <div class="glass-panel p-8 rounded-xl w-full max-w-md relative mx-4 border-t-4 border-ccGold">
+            <button onclick="toggleModal('loginModal')" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+            <h2 class="text-3xl font-tech font-bold mb-8 text-center">STUDENT <span class="text-ccGold">LOGIN</span></h2>
+            <form class="space-y-6">
+                <div class="group">
+                    <label class="text-xs text-gray-500 uppercase tracking-widest ml-1 mb-1 block group-focus-within:text-ccGold font-semibold">Roll Number</label>
+                    <div class="relative">
+                        <i class="fas fa-id-card absolute left-3 top-3.5 text-gray-500"></i>
+                        <input type="text" class="w-full bg-black/50 border border-gray-700 rounded p-3 pl-10 text-white focus:border-ccGold outline-none transition-colors">
+                    </div>
+                </div>
+                <div class="group">
+                    <label class="text-xs text-gray-500 uppercase tracking-widest ml-1 mb-1 block group-focus-within:text-ccGold font-semibold">Password</label>
+                    <div class="relative">
+                        <i class="fas fa-key absolute left-3 top-3.5 text-gray-500"></i>
+                        <input type="password" class="w-full bg-black/50 border border-gray-700 rounded p-3 pl-10 text-white focus:border-ccGold outline-none transition-colors">
+                    </div>
+                </div>
+                <button class="w-full bg-ccGold py-3 rounded font-bold hover:brightness-110 text-black uppercase tracking-widest shadow-[0_0_15px_rgba(246,140,31,0.4)] font-tech">Login</button>
+            </form>
+            <p class="text-center text-xs text-gray-500 mt-6 hover:text-ccGold cursor-pointer transition-colors">Forgot Credentials?</p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal hidden-modal fixed inset-0 z-[60] flex items-center justify-center bg-black/90 backdrop-blur-md">
+        <div class="glass-panel p-8 rounded-xl w-full max-w-md relative mx-4 border-t-4 border-white">
+            <button onclick="toggleModal('signupModal')" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+            <h2 class="text-3xl font-tech font-bold mb-8 text-center">JOIN THE <span class="text-white">COMMUNITY</span></h2>
+            <form class="space-y-4">
+                <input type="text" placeholder="Full Name" class="w-full bg-black/50 border border-gray-700 rounded p-3 text-white focus:border-white outline-none">
+                <input type="text" placeholder="Roll Number" class="w-full bg-black/50 border border-gray-700 rounded p-3 text-white focus:border-white outline-none">
+                <input type="email" placeholder="College Email" class="w-full bg-black/50 border border-gray-700 rounded p-3 text-white focus:border-white outline-none">
+                <input type="password" placeholder="Set Password" class="w-full bg-black/50 border border-gray-700 rounded p-3 text-white focus:border-white outline-none">
+                <button class="w-full bg-white text-black py-3 rounded font-bold hover:bg-gray-200 uppercase tracking-widest font-tech">Initialize Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // --- AOS Animation ---
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // --- Victory Particles Background ---
+        const canvas = document.getElementById('victory-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+                // Start at random y positions initially to fill screen
+                this.y = Math.random() * height;
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = height + Math.random() * 100;
+                this.speed = Math.random() * 1 + 0.2; // Slow rising speed
+                this.size = Math.random() * 2 + 0.5;
+                // Gold and Orange Colors
+                const colors = ['rgba(246, 140, 31, ', 'rgba(255, 215, 0, '];
+                this.colorBase = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.fadeSpeed = Math.random() * 0.005 + 0.002;
+                this.wobble = Math.random() * Math.PI * 2;
+            }
+
+            update() {
+                this.y -= this.speed;
+                this.wobble += 0.05;
+                this.x += Math.sin(this.wobble) * 0.5; // Slight sway
+               
+                // Fade out at top
+                if (this.y < height * 0.2) {
+                    this.opacity -= this.fadeSpeed;
+                }
+
+                if (this.y < 0 || this.opacity <= 0) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                // Adjust particle color based on theme
+                const isLight = document.body.classList.contains('light-mode');
+               
+                if (isLight) {
+                    // Darker particles for light mode
+                    ctx.fillStyle = `rgba(200, 150, 50, ${this.opacity})`;
+                } else {
+                    ctx.fillStyle = this.colorBase + this.opacity + ')';
+                }
+               
+                ctx.beginPath();
+                if (Math.random() > 0.9) {
+                    // Draw a tiny square sometimes (digital pixel feel)
+                    ctx.fillRect(this.x, this.y, this.size * 2, this.size * 2);
+                } else {
+                    // Draw circle
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+               
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.min(width * 0.1, 150); // Limit count for performance
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            resize();
+            initParticles();
+        });
+
+        // Initialize Background
+        resize();
+        initParticles();
+        animate();
+
+
+        // --- UI Interactions ---
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.event-tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            document.getElementById(tabName).classList.remove('hidden');
+
+            const buttons = ['btn-upcoming', 'btn-ongoing', 'btn-past'];
+            buttons.forEach(id => {
+                const btn = document.getElementById(id);
+                if (id === `btn-${tabName}`) {
+                    btn.classList.add('bg-ccGold', 'text-white', 'shadow-[0_0_20px_rgba(246,140,31,0.4)]');
+                    btn.classList.remove('text-gray-400');
+                } else {
+                    btn.classList.remove('bg-ccGold', 'text-white', 'shadow-[0_0_20px_rgba(246,140,31,0.4)]');
+                    btn.classList.add('text-gray-400');
+                }
+            });
+            setTimeout(() => AOS.refresh(), 100);
+        }
+
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.toggle('hidden-modal');
+        }
+       
+        // --- Light/Dark Theme Toggle ---
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('theme-icon');
+           
+            body.classList.toggle('light-mode');
+           
+            if (body.classList.contains('light-mode')) {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            } else {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        }
+       
+        // --- Mobile Menu Toggle ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+           
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        // --- Team Carousel Generator ---
+        function generateTeam() {
+            const teamContainer = document.getElementById('team-marquee');
+            const members = [];
+           
+            // Random Names Data
+            const names = [
+                "Aarav Patel", "Diya Sharma", "Rohan Gupta", "Ananya Singh",
+                "Vikram Malhotra", "Ishita Verma", "Aditya Rao", "Meera Iyer",
+                "Kabir Das", "Sanya Kapoor", "Rahul Nair", "Pooja Reddy",
+                "Arjun Mehta", "Sneha Joshi", "Karthik Krishnan", "Riya Jain",
+                "Siddharth Menon", "Nisha Choudhary"
+            ];
+
+            // Generate 18 members with placeholder data
+            const roles = ['President', 'Vice President', 'Tech Lead', 'Event Lead', 'Creative Lead', 'Web Master', 'CP Lead', 'Project Lead', 'Social Media', 'Treasurer', 'Documentation', 'Logistics', 'Marketing', 'Content Writer', 'Designer', 'Executive Member', 'Executive Member', 'Executive Member'];
+           
+            for (let i = 0; i < 18; i++) {
+                // Determine logic for consistent styling based on index
+                const idx = i + 1;
+                members.push({
+                    name: names[i],
+                    role: roles[i],
+                    img: `https://randomuser.me/api/portraits/${idx % 2 === 0 ? 'women' : 'men'}/${idx + 10}.jpg`,
+                    color: idx % 3 === 0 ? 'text-blue-400' : (idx % 2 === 0 ? 'text-purple-400' : 'text-ccGold'),
+                    border: idx % 3 === 0 ? 'group-hover:border-blue-500' : (idx % 2 === 0 ? 'group-hover:border-purple-500' : 'group-hover:border-ccGold')
+                });
+            }
+
+            // Create HTML string
+            let html = '<div class="marquee-content">';
+           
+            // Function to create a card
+            const createCard = (m) => `
+                <div class="group flex-shrink-0 w-64 text-center mx-4">
+                    <div class="relative w-40 h-40 mx-auto mb-6">
+                        <div class="absolute inset-0 bg-white/10 rounded-full blur-md opacity-0 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        <img src="${m.img}" class="w-full h-full object-cover rounded-full border-4 border-gray-800 ${m.border} transition-all duration-300 relative z-10 grayscale group-hover:grayscale-0">
+                    </div>
+                    <h3 class="text-xl font-bold text-white group-hover:${m.color} transition-colors font-tech">${m.name}</h3>
+                    <p class="text-gray-500 text-xs uppercase tracking-widest mb-4 font-semibold">${m.role}</p>
+                    <div class="flex justify-center gap-4 opacity-50 group-hover:opacity-100 transition-opacity">
+                        <a href="#" class="text-gray-600 hover:text-white transition-colors"><i class="fab fa-linkedin text-lg"></i></a>
+                        <a href="#" class="text-gray-600 hover:text-white transition-colors"><i class="fab fa-github text-lg"></i></a>
+                    </div>
+                </div>
+            `;
+
+            // Add original set
+            members.forEach(m => html += createCard(m));
+            // Duplicate set for seamless loop
+            members.forEach(m => html += createCard(m));
+           
+            html += '</div>';
+            teamContainer.innerHTML = html;
+        }
+       
+        generateTeam();
+
+        // --- Intro Logic ---
+        window.addEventListener('load', () => {
+            // Lock scroll
+            document.body.style.overflow = 'hidden';
+           
+            setTimeout(() => {
+                const overlay = document.getElementById('intro-overlay');
+                overlay.style.transition = 'opacity 0.8s ease-out';
+                overlay.style.opacity = '0';
+               
+                // Unlock scroll
+                document.body.style.overflow = 'auto';
+               
+                setTimeout(() => {
+                    overlay.remove();
+                }, 800);
+            }, 2800); // Wait for loading bar
+        });
+
+        // --- Countdown Timer ---
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 12);
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+       
+        // --- NEW FEATURES LOGIC ---
+       
+        // 1. Interactive Mouse Glow
+        const mouseGlow = document.getElementById('mouse-glow');
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            mouseGlow.style.left = `${x}px`;
+            mouseGlow.style.top = `${y}px`;
+        });
+       
+        // 2. Scroll Progress Bar
+        const progressBar = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+        });
+       
+        // 3. Typewriter Effect
+        const typeText = document.getElementById('typewriter-text');
+        const phrases = ["CREATE", "SOLVE", "INNOVATE", "CONQUER"];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typeSpeed = 200;
+       
+        function typeWriter() {
+            const currentPhrase = phrases[phraseIndex];
+           
+            if (isDeleting) {
+                typeText.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typeSpeed = 100; // Faster deletion
+            } else {
+                typeText.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typeSpeed = 200; // Normal typing
+            }
+           
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typeSpeed = 2000; // Pause at end
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500; // Pause before new word
+            }
+           
+            setTimeout(typeWriter, typeSpeed);
+        }
+       
+        // Start typing loop after intro finishes
+        setTimeout(typeWriter, 3500);
+       
+        // 4. Statistics Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; // The lower the slower
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+       
+        // Trigger stats when scrolled into view
+        let counted = false;
+        const statsSection = document.getElementById('stats-section');
+       
+        window.addEventListener('scroll', () => {
+            if(!counted && window.scrollY + window.innerHeight > statsSection.offsetTop + 100) {
+                animateCounters();
+                counted = true;
+            }
+        });
+       
+        // 5. 3D Tilt Effect Logic - Enhanced to handle touch devices gracefully
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                // Check if device supports hover (not touch)
+                if (window.matchMedia("(hover: hover)").matches) {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                   
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                   
+                    const rotateX = ((y - centerY) / centerY) * -10; // Max tilt 10deg
+                    const rotateY = ((x - centerX) / centerX) * 10;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                }
+            });
+           
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0) rotateY(0)`;
+                card.style.transition = 'transform 0.5s ease';
+            });
+           
+            card.addEventListener('mouseenter', () => {
+                if (window.matchMedia("(hover: hover)").matches) {
+                    card.style.transition = 'none'; // Remove transition for responsiveness
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
